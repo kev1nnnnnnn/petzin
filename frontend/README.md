@@ -110,7 +110,7 @@ frontend/
 ### 1. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/kev1nnnnnnn/petzin.git
 cd petzin/frontend
 ```
 
