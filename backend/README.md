@@ -171,6 +171,3 @@ Para verificar a tipagem do projeto:
 npm run typecheck
 ```
 
-## Considerações finais
-
-O desenvolvimento foi focado na organização dos dados, nas regras de hospedagem e na prevenção de conflitos durante as reservas, mantendo a aplicação estruturada e preparada para integração com o frontend.
