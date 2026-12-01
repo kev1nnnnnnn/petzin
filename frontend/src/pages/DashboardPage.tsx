@@ -144,32 +144,30 @@ function getStatusClass(status: Reservation['status']) {
 }
 
 function DashboardPage() {
-  const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['dashboard'],
+ const { data, isLoading, isError, refetch } = useQuery({
+  queryKey: ['dashboard'],
 
-    queryFn: async (): Promise<DashboardData> => {
-      const [
-        ownersResponse,
-        petsResponse,
-        kennelsResponse,
-        reservationsResponse,
-      ] = await Promise.all([
-        ownersService.getAll(),
-        petService.getAll(),
-        kennelService.getAll(),
-        reservationService.getAll(),
-      ])
+  queryFn: async (): Promise<DashboardData> => {
+    const [
+      ownersResponse,
+      petsResponse,
+      kennelsResponse,
+      reservationsResponse,
+    ] = await Promise.all([
+      ownersService.getAll(1, 100),
+      petService.getAll(1, 100),
+      kennelService.getAll(),
+      reservationService.getAll(1, 100),
+    ])
 
-      return {
-        owners: extractList<Owner>(ownersResponse),
-        pets: extractList<Pet>(petsResponse),
-        kennels: extractList<Kennel>(kennelsResponse),
-        reservations: extractList<DashboardReservation>(
-          reservationsResponse
-        ),
-      }
-    },
-  })
+    return {
+      owners: ownersResponse.data,
+      pets: petsResponse.data,
+      kennels: extractList<Kennel>(kennelsResponse),
+      reservations: reservationsResponse.data,
+    }
+  },
+})
 
   const owners = data?.owners ?? []
   const pets = data?.pets ?? []
