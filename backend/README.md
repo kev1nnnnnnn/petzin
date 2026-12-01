@@ -149,8 +149,6 @@ A API estará disponível em:
 `http://localhost:3333/api/v1`
 
 ## Principais recursos da API
-
-- Autenticação e gerenciamento de conta.
 - Cadastro e gerenciamento de proprietários.
 - Cadastro e gerenciamento de animais.
 - Controle dos canis.
