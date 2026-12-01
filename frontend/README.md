@@ -1,75 +1,165 @@
-# React + TypeScript + Vite
+# PetzIn — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este é o frontend do PetzIn, um sistema desenvolvido como parte de um desafio técnico.
 
-Currently, two official plugins are available:
+A ideia do projeto é facilitar o gerenciamento de um hotel e creche para animais, substituindo os controles feitos em planilhas por uma aplicação web onde seja possível cadastrar proprietários, animais, gerenciar os canis e controlar as reservas.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Desenvolvi a interface pensando em deixar as informações organizadas e facilitar as tarefas do dia a dia.
 
-## React Compiler
+## Tecnologias utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router DOM
+- TanStack React Query
+- Axios
+- Lucide React
+- Recharts
+- Sonner
 
-## Expanding the ESLint configuration
+Escolhi essa stack por já ter experiência com React e TypeScript. Também utilizei o TanStack React Query para facilitar o gerenciamento das requisições à API e o Axios para realizar a comunicação com o backend.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## O que foi desenvolvido
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Dashboard
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Uma tela inicial para acompanhar a situação geral do hotel, com:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Quantidade de proprietários e animais cadastrados.
+- Total de canis ativos.
+- Reservas em andamento.
+- Ocupação e disponibilidade dos canis.
+- Check-ins e check-outs previstos para o dia.
+- Gráfico com as reservas dos últimos sete dias.
+- Resumo das reservas por status.
+- Lista das reservas mais recentes.
 
+### Proprietários
+
+- Cadastro de proprietários.
+- Listagem dos registros.
+- Edição de informações.
+- Exclusão de proprietários.
+- Paginação dos resultados.
+
+### Animais
+
+- Cadastro de animais vinculados aos seus proprietários.
+- Listagem dos animais cadastrados.
+- Edição e exclusão de registros.
+- Paginação dos resultados.
+
+### Canis
+
+- Visualização dos canis cadastrados.
+- Cadastro e edição.
+- Ativação e desativação.
+- Acompanhamento da disponibilidade.
+
+### Reservas
+
+- Cadastro e listagem de reservas.
+- Consulta dos detalhes de cada reserva.
+- Visualização dos animais e canis vinculados.
+- Atualização do status da hospedagem.
+- Paginação dos resultados.
+
+## Organização das pastas
+
+O projeto foi organizado para manter cada parte da aplicação em seu devido lugar:
+
+```text
+frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── layout/
+│   │   └── ui/
+│   ├── lib/
+│   ├── pages/
+│   ├── services/
+│   ├── types/
+│   ├── App.tsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+├── package.json
+└── vite.config.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+- `components`: componentes reutilizáveis da interface.
+- `layout`: estrutura principal e navegação do sistema.
+- `pages`: telas de cada funcionalidade.
+- `services`: serviços responsáveis pelas chamadas à API.
+- `lib`: configurações e funções auxiliares.
+- `types`: tipagens utilizadas na aplicação.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Como executar o projeto
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Pré-requisitos
 
+- Node.js
+- npm
+- Git
+- Backend do PetzIn em execução.
+
+### 1. Clonar o repositório
+
+```bash
+git clone URL_DO_REPOSITORIO
+cd petzin/frontend
 ```
+
+### 2. Instalar as dependências
+
+```bash
+npm install
+```
+
+### 3. Configurar a API
+
+A comunicação com o backend está configurada em `src/lib/api.ts`.
+
+Por padrão, a aplicação utiliza:
+
+```text
+http://localhost:3333/api/v1
+```
+
+Caso esteja utilizando outro endereço ou porta, basta atualizar a configuração do Axios nesse arquivo.
+
+### 4. Iniciar a aplicação
+
+```bash
+npm run dev
+```
+
+Depois, acesse:
+
+`http://localhost:5173`
+
+## Integração com a API
+
+O frontend consome a API REST desenvolvida no backend do PetzIn.
+
+Utilizei o Axios para realizar as requisições e o TanStack React Query para facilitar o gerenciamento dos dados, controlar o cache e atualizar as informações após cadastros, edições e exclusões.
+
+As chamadas foram separadas em serviços para evitar que a lógica de comunicação com a API fique misturada com o código das telas.
+
+## Verificação do projeto
+
+Para verificar se existem erros de TypeScript, execute:
+
+```bash
+npx tsc --noEmit
+```
+
+## Considerações finais
+
+O desenvolvimento do frontend foi uma oportunidade de trabalhar na integração entre a interface e as regras de negócio implementadas no backend.
+
+Procurei manter o código organizado, reutilizar componentes sempre que possível e construir uma interface simples de utilizar, reunindo as principais operações do hotel em um único lugar.
