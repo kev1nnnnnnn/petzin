@@ -158,8 +158,3 @@ Para verificar se existem erros de TypeScript, execute:
 npx tsc --noEmit
 ```
 
-## Considerações finais
-
-O desenvolvimento do frontend foi uma oportunidade de trabalhar na integração entre a interface e as regras de negócio implementadas no backend.
-
-Procurei manter o código organizado, reutilizar componentes sempre que possível e construir uma interface simples de utilizar, reunindo as principais operações do hotel em um único lugar.
