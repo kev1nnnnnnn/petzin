@@ -80,7 +80,7 @@ A aplicação segue a separação de responsabilidades entre rotas, validações
 ### 1. Clonar o projeto
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/kev1nnnnnnn/petzin.git
 cd petzin/backend
 ```
 
